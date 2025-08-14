@@ -119,8 +119,8 @@ class MeasuresOfCompactnessPlugin:
         self.provider = MeasuresOfCompactnessProvider()
         QgsApplication.processingRegistry().addProvider(self.provider)
 
-    def initExpressions(self):
-        QgsExpression.registerFunction(geohash)
+    # def initExpressions(self):
+    #     QgsExpression.registerFunction(geohash)
     
 
     def tr(self, message: str) -> str:
@@ -146,7 +146,7 @@ class MeasuresOfCompactnessPlugin:
         QgsApplication.processingRegistry().removeProvider(self.provider)
 
         # -- Unregister expression
-        QgsExpression.unregisterFunction('geohash')
+        # QgsExpression.unregisterFunction('geohash')
         
 
         # remove from QGIS help/extensions menu
