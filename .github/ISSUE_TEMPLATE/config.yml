@@ -1,0 +1,6 @@
+blank_issues_enabled: true
+
+contact_links:
+  - name: Documentation
+    url: https://gitlab.com/Valentin Buira/measures_of_compactness/
+    about: Please read carefully the documentation before to submit an issue.

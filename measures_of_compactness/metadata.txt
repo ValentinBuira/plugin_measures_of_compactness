@@ -1,0 +1,26 @@
+[general]
+name=Measures of Compactness
+about=This plugin is a revolution!
+category=None
+hasProcessingProvider=True
+description=Extends QGIS with revolutionary features that every single GIS end-users was expected (or not)!
+icon=resources/images/default_icon.png
+tags=topic1,topic2
+
+# credits and contact
+author=Valentin Buira
+email=valentin.buira@gmail.com
+homepage=https://gitlab.com/Valentin Buira/measures_of_compactness/
+repository=https://gitlab.com/Valentin Buira/measures_of_compactness/
+tracker=https://gitlab.com/Valentin Buira/measures_of_compactness//issues/
+
+# experimental flag
+deprecated=False
+experimental=True
+qgisMinimumVersion=3.16
+qgisMaximumVersion=4.99
+supportsQt6=True
+
+# versioning
+version=0.1.0
+changelog=
