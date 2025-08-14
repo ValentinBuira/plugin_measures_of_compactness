@@ -10,9 +10,9 @@ tags=topic1,topic2
 # credits and contact
 author=Valentin Buira
 email=valentin.buira@gmail.com
-homepage=https://gitlab.com/Valentin Buira/measures_of_compactness/
-repository=https://gitlab.com/Valentin Buira/measures_of_compactness/
-tracker=https://gitlab.com/Valentin Buira/measures_of_compactness//issues/
+homepage=https://github.com/ValentinBuira/plugin_measures_of_compactness/
+repository=https://github.com/ValentinBuira/plugin_measures_of_compactness/
+tracker=https://github.com/ValentinBuira/plugin_measures_of_compactness/issues
 
 # experimental flag
 deprecated=False
