@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Optional
 
 # PyQGIS
-from qgis.core import QgsApplication, QgsSettings
+from qgis.core import QgsApplication, QgsSettings, QgsExpression
 from qgis.gui import QgisInterface
 from qgis.PyQt.QtCore import QCoreApplication, QLocale, QTranslator, QUrl
 from qgis.PyQt.QtGui import QDesktopServices, QIcon
@@ -23,6 +23,15 @@ from measures_of_compactness.__about__ import (
 )
 from measures_of_compactness.gui.dlg_settings import PlgOptionsFactory
 
+
+from measures_of_compactness.expressions import (
+    compactness_pp,
+    compactness_schwartz,
+    compactness_reock,
+    compactness_box_reock,
+    compactness_lw,
+    compactness_skew
+    )
 
 from measures_of_compactness.processing import (
     MeasuresOfCompactnessProvider,
@@ -119,10 +128,14 @@ class MeasuresOfCompactnessPlugin:
         self.provider = MeasuresOfCompactnessProvider()
         QgsApplication.processingRegistry().addProvider(self.provider)
 
-    # def initExpressions(self):
-    #     QgsExpression.registerFunction(geohash)
+    def initExpressions(self):
+        QgsExpression.registerFunction(compactness_pp)
+        QgsExpression.registerFunction(compactness_schwartz)
+        QgsExpression.registerFunction(compactness_reock)
+        QgsExpression.registerFunction(compactness_box_reock)
+        QgsExpression.registerFunction(compactness_lw)
+        QgsExpression.registerFunction(compactness_skew)
     
-
     def tr(self, message: str) -> str:
         """Get the translation for a string using Qt translation API.
 
@@ -146,7 +159,11 @@ class MeasuresOfCompactnessPlugin:
         QgsApplication.processingRegistry().removeProvider(self.provider)
 
         # -- Unregister expression
-        # QgsExpression.unregisterFunction('geohash')
+        QgsExpression.unregisterFunction('compactness_pp')
+        QgsExpression.unregisterFunction('compactness_schwartz')
+        QgsExpression.unregisterFunction('compactness_reock')
+        QgsExpression.unregisterFunction('compactness_box_reock')
+        QgsExpression.unregisterFunction('compactness_lw')
         
 
         # remove from QGIS help/extensions menu
