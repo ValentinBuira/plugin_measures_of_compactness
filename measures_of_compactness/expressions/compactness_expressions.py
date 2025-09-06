@@ -22,13 +22,20 @@ from math import (tau,
                    pi,
                    sqrt)
 
+# try to make this decorator work
+# def set_invalid_geometry_type_error(func):
+#     def wrapper(geometry: QgsGeometry, parent):
+#         if geometry.type() != Qgis.GeometryType.Polygon:
+#             parent.setEvalErrorString("Only polygon geometry are supported")
+#         func(geometry)
+#     return wrapper
 
 FOUR_PI = 4 * pi # Caching, slight optimization 
 
 if Qgis.QGIS_VERSION_INT > 34200:
     from qgis.core import QgsGeos
 
-    def maximum_inscribed_circle(geometry:QgsGeometry) -> QgsGeometry:
+    def maximum_inscribed_circle(geometry:QgsGeometry, parent) -> QgsGeometry:
         geos_geo = QgsGeos(geometry.get())
         epsilon = 0.00000001
         line_string = geos_geo.maximumInscribedCircle(epsilon)[0]
@@ -41,8 +48,10 @@ if Qgis.QGIS_VERSION_INT > 34200:
             )
         )
     @qgsfunction(group='Compactness', referenced_columns=[])
-    def compactness_skew(geometry:QgsGeometry):
-        A = geometry.area()    
+    def compactness_skew(geometry:QgsGeometry, parent):
+        if geometry.type() != Qgis.GeometryType.Polygon:
+            parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_skew`")
+            return
         
         # mic = maximum inscribed circle
         A_mic = maximum_inscribed_circle(geometry).area()
@@ -51,20 +60,28 @@ if Qgis.QGIS_VERSION_INT > 34200:
         
         return A_mic / A_mbc
 else:
-    def compactness_skew(geometry: QgsGeometry) -> QgsGeometry:
+    def compactness_skew(geometry: QgsGeometry, parent) -> QgsGeometry:
         # Dummy signature
         pass
 
 
 @qgsfunction(group='Compactness', referenced_columns=[])
-def compactness_pp(geometry: QgsGeometry):
+def compactness_pp(geometry: QgsGeometry, parent):
+    if geometry.type() != Qgis.GeometryType.Polygon:
+        parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_pp`")
+        return
+    
     A = geometry.area()    
     P = geometry.length()
     
     return (FOUR_PI * A ) / (P * P)
 
 @qgsfunction(group='Compactness', referenced_columns=[])
-def compactness_schwartz(geometry: QgsGeometry):
+def compactness_schwartz(geometry: QgsGeometry, parent):
+    if geometry.type() != Qgis.GeometryType.Polygon:
+        parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_schwartz`")
+        return
+    
     A = geometry.area()    
     P = geometry.length()
     
@@ -72,14 +89,22 @@ def compactness_schwartz(geometry: QgsGeometry):
 
 
 @qgsfunction(group='Compactness', referenced_columns=[])
-def compactness_reock(geometry: QgsGeometry):
+def compactness_reock(geometry: QgsGeometry, parent):
+    if geometry.type() != Qgis.GeometryType.Polygon:
+        parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_reock`")
+        return
+    
     A = geometry.area()    
-    A_mbc = geometry.minimalEnclosingCircle().area()
+    A_mbc = geometry.minimalEnclosingCircle()[0].area()
     
     return A / A_mbc
 
 @qgsfunction(group='Compactness', referenced_columns=[])
-def compactness_box_reock(geometry: QgsGeometry):
+def compactness_box_reock(geometry: QgsGeometry, parent):
+    if geometry.type() != Qgis.GeometryType.Polygon:
+        parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_box_reock`")
+        return
+    
     A = geometry.area()    
     A_bbox = geometry.boundingBox().area()
     
@@ -88,8 +113,11 @@ def compactness_box_reock(geometry: QgsGeometry):
 
 
 @qgsfunction(group='Compactness', referenced_columns=[])
-def compactness_lw(geometry: QgsGeometry):
-    A = geometry.area()    
+def compactness_lw(geometry: QgsGeometry, parent):
+    if geometry.type() != Qgis.GeometryType.Polygon:
+        parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_lw`")
+        return
+    
     bbox = geometry.boundingBox()
 
     # We define width as the shortest side 
