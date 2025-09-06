@@ -1,11 +1,16 @@
 [general]
 name=Measures of Compactness
-about=This plugin is a revolution!
 category=None
 hasProcessingProvider=True
-description=Extends QGIS with revolutionary features that every single GIS end-users was expected (or not)!
+description=This plugin adds various functions expression to measure the degree of compactness of a geometry(ies) (Polsby–Popper, Reock, Skew, etc...)
+about=
+    This plugin adds some common ways to measure the compactness through function expressions
+
+    These functions are particularly useful to detect gerrymandering, evaluate the regularity of a parcel, lot, etc...
+
+    For an introduction on geometry and compactness, see the wonderful `Math for the people` course <a href="https://web.stevenson.edu/mbranson/m4tp/version1/gerrymandering-math-topic-compactness.html">https://web.stevenson.edu/mbranson/m4tp/version1/gerrymandering-math-topic-compactness.html</a>
 icon=resources/images/default_icon.png
-tags=topic1,topic2
+tags=gerrymandering,democracy,compactness,geometry,districting,redistricting,field-calculator,expression,fucktrump
 
 # credits and contact
 author=Valentin Buira
@@ -16,7 +21,7 @@ tracker=https://github.com/ValentinBuira/plugin_measures_of_compactness/issues
 
 # experimental flag
 deprecated=False
-experimental=True
+experimental=False
 qgisMinimumVersion=3.16
 qgisMaximumVersion=4.99
 supportsQt6=True
