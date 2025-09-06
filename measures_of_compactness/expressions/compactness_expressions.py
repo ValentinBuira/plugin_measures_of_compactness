@@ -49,6 +49,13 @@ if Qgis.QGIS_VERSION_INT > 34200:
         )
     @qgsfunction(group='Compactness', referenced_columns=[])
     def compactness_skew(geometry:QgsGeometry, parent):
+        """
+        <h4>Syntax</h4>
+        <p><b>compactness_skew</b>( <i>geometry</i> )</p>
+        
+        <h4>Arguments</h4>
+        <p><i>geometry</i>: a geometry</p>
+        """
         if geometry.type() != Qgis.GeometryType.Polygon:
             parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_skew`")
             return
@@ -64,6 +71,37 @@ if Qgis.QGIS_VERSION_INT > 34200:
 
 @qgsfunction(group='Compactness', referenced_columns=[])
 def compactness_pp(geometry: QgsGeometry, parent):
+    """
+    Calculate a  <a href="https://en.wikipedia.org/wiki/Polsby%E2%80%93Popper_test">Polsby-Popper(PP) compactness</a> score
+
+    <p>
+    The Polsby-Popper (polsby & Popper, 1991) is the ratio of the area of the district (A) to the area of a circle whose circumference is equal to the perimeter of the district (P).
+    </p>
+
+    <p>Can be written as:</p>
+    <p>
+    4 * pi * (A / P*P )
+    </p>
+    
+    <ul>
+      <li> Where <b>A</b> is the area of the geometry </li>
+      <li> Where <b>P</b> is the perimeter of the geometry </li>
+    </ul>
+
+    a score of 0 indicating complete lack of compactness and a score of 1 indicating maximal compactness. Only a perfectly round district will reach a Polsby–Popper score of 1. 
+
+    <h4>Syntax</h4>
+    <p><b>compactness_pp</b>( <i>geometry</i> )</p>
+    
+    <h4>Arguments</h4>
+    <p><i>geometry</i>: a polygon geometry</p>
+
+    <h4>Example usage</h4>
+    <ul>
+      <li><b>compactness_pp</b>( $geometry )  &rarr; [0,1]</li>
+      <li><b>compactness_pp</b>( geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))') ) &rarr; 0,698131&hellip;</li>
+    </ul>
+    """
     if geometry.type() != Qgis.GeometryType.Polygon:
         parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_pp`")
         return
@@ -75,6 +113,13 @@ def compactness_pp(geometry: QgsGeometry, parent):
 
 @qgsfunction(group='Compactness', referenced_columns=[])
 def compactness_schwartz(geometry: QgsGeometry, parent):
+    """
+    <h4>Syntax</h4>
+    <p><b>compactness_schwartz</b>( <i>geometry</i> )</p>
+    
+    <h4>Arguments</h4>
+    <p><i>geometry</i>: a polygon geometry</p>
+    """
     if geometry.type() != Qgis.GeometryType.Polygon:
         parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_schwartz`")
         return
@@ -87,6 +132,13 @@ def compactness_schwartz(geometry: QgsGeometry, parent):
 
 @qgsfunction(group='Compactness', referenced_columns=[])
 def compactness_reock(geometry: QgsGeometry, parent):
+    """
+    <h4>Syntax</h4>
+    <p><b>compactness_reock</b>( <i>geometry</i> )</p>
+    
+    <h4>Arguments</h4>
+    <p><i>geometry</i>: a polygon geometry</p>
+    """
     if geometry.type() != Qgis.GeometryType.Polygon:
         parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_reock`")
         return
@@ -98,6 +150,13 @@ def compactness_reock(geometry: QgsGeometry, parent):
 
 @qgsfunction(group='Compactness', referenced_columns=[])
 def compactness_box_reock(geometry: QgsGeometry, parent):
+    """
+    <h4>Syntax</h4>
+    <p><b>compactness_box_reock</b>( <i>geometry</i> )</p>
+    
+    <h4>Arguments</h4>
+    <p><i>geometry</i>: a polygon geometry</p>
+    """
     if geometry.type() != Qgis.GeometryType.Polygon:
         parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_box_reock`")
         return
@@ -111,6 +170,13 @@ def compactness_box_reock(geometry: QgsGeometry, parent):
 
 @qgsfunction(group='Compactness', referenced_columns=[])
 def compactness_lw(geometry: QgsGeometry, parent):
+    """
+    <h4>Syntax</h4>
+    <p><b>compactness_lw</b>( <i>geometry</i> )</p>
+    
+    <h4>Arguments</h4>
+    <p><i>geometry</i>: a polygon geometry</p>
+    """
     if geometry.type() != Qgis.GeometryType.Polygon:
         parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_lw`")
         return
