@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Optional
 
 # PyQGIS
-from qgis.core import QgsApplication, QgsSettings, QgsExpression
+from qgis.core import QgsApplication, QgsSettings, QgsExpression, Qgis
 from qgis.gui import QgisInterface
 from qgis.PyQt.QtCore import QCoreApplication, QLocale, QTranslator, QUrl
 from qgis.PyQt.QtGui import QDesktopServices, QIcon
@@ -30,8 +30,10 @@ from measures_of_compactness.expressions import (
     compactness_reock,
     compactness_box_reock,
     compactness_lw,
-    compactness_skew
     )
+
+if Qgis.QGIS_VERSION_INT > 34200:
+   from measures_of_compactness.expressions import compactness_skew
 
 from measures_of_compactness.processing import (
     MeasuresOfCompactnessProvider,
@@ -134,7 +136,8 @@ class MeasuresOfCompactnessPlugin:
         QgsExpression.registerFunction(compactness_reock)
         QgsExpression.registerFunction(compactness_box_reock)
         QgsExpression.registerFunction(compactness_lw)
-        QgsExpression.registerFunction(compactness_skew)
+        if Qgis.QGIS_VERSION_INT > 34200:
+            QgsExpression.registerFunction(compactness_skew)
     
     def tr(self, message: str) -> str:
         """Get the translation for a string using Qt translation API.
@@ -164,6 +167,9 @@ class MeasuresOfCompactnessPlugin:
         QgsExpression.unregisterFunction('compactness_reock')
         QgsExpression.unregisterFunction('compactness_box_reock')
         QgsExpression.unregisterFunction('compactness_lw')
+        if Qgis.QGIS_VERSION_INT > 34200:
+            QgsExpression.unregisterFunction('compactness_skew')
+
         
 
         # remove from QGIS help/extensions menu

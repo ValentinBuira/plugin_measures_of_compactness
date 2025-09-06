@@ -14,11 +14,9 @@ from qgis.core import (
     Qgis,
     QgsGeometry,
     QgsCircle,
-    QgsGeos
     )
 
-# if Qgis.QGIS_VERSION_INT > 34200 :
-#     from qgis.core import QgsGeos
+
 
 from math import (tau,
                    pi,
@@ -27,36 +25,9 @@ from math import (tau,
 
 FOUR_PI = 4 * pi # Caching, slight optimization 
 
-@qgsfunction(group='Compactness', referenced_columns=[])
-def compactness_pp(geometry):
-    A = geometry.area()    
-    P = geometry.length()
-    
-    return (FOUR_PI * A ) / (P * P)
+if Qgis.QGIS_VERSION_INT > 34200:
+    from qgis.core import QgsGeos
 
-@qgsfunction(group='Compactness', referenced_columns=[])
-def compactness_schwartz(geometry):
-    A = geometry.area()    
-    P = geometry.length()
-    
-    return 1 / (P / ( tau * sqrt(A/pi) ) )
-
-
-@qgsfunction(group='Compactness', referenced_columns=[])
-def compactness_reock(geometry):
-    A = geometry.area()    
-    A_mbc = geometry.minimalEnclosingCircle().area()
-    
-    return A / A_mbc
-
-@qgsfunction(group='Compactness', referenced_columns=[])
-def compactness_box_reock(geometry):
-    A = geometry.area()    
-    A_bbox = geometry.boundingBox().area()
-    
-    return A / A_bbox
-
-if Qgis.QGIS_VERSION_INT > 34200 :
     def maximum_inscribed_circle(geometry:QgsGeometry) -> QgsGeometry:
         geos_geo = QgsGeos(geometry.get())
         epsilon = 0.00000001
@@ -70,7 +41,7 @@ if Qgis.QGIS_VERSION_INT > 34200 :
             )
         )
     @qgsfunction(group='Compactness', referenced_columns=[])
-    def compactness_skew(geometry):
+    def compactness_skew(geometry:QgsGeometry):
         A = geometry.area()    
         
         # mic = maximum inscribed circle
@@ -79,10 +50,45 @@ if Qgis.QGIS_VERSION_INT > 34200 :
         A_mbc = geometry.minimalEnclosingCircle().area()
         
         return A_mic / A_mbc
+else:
+    def compactness_skew(geometry: QgsGeometry) -> QgsGeometry:
+        # Dummy signature
+        pass
 
 
 @qgsfunction(group='Compactness', referenced_columns=[])
-def compactness_lw(geometry):
+def compactness_pp(geometry: QgsGeometry):
+    A = geometry.area()    
+    P = geometry.length()
+    
+    return (FOUR_PI * A ) / (P * P)
+
+@qgsfunction(group='Compactness', referenced_columns=[])
+def compactness_schwartz(geometry: QgsGeometry):
+    A = geometry.area()    
+    P = geometry.length()
+    
+    return 1 / (P / ( tau * sqrt(A/pi) ) )
+
+
+@qgsfunction(group='Compactness', referenced_columns=[])
+def compactness_reock(geometry: QgsGeometry):
+    A = geometry.area()    
+    A_mbc = geometry.minimalEnclosingCircle().area()
+    
+    return A / A_mbc
+
+@qgsfunction(group='Compactness', referenced_columns=[])
+def compactness_box_reock(geometry: QgsGeometry):
+    A = geometry.area()    
+    A_bbox = geometry.boundingBox().area()
+    
+    return A / A_bbox
+
+
+
+@qgsfunction(group='Compactness', referenced_columns=[])
+def compactness_lw(geometry: QgsGeometry):
     A = geometry.area()    
     bbox = geometry.boundingBox()
 
