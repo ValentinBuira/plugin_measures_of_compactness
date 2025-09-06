@@ -59,10 +59,7 @@ if Qgis.QGIS_VERSION_INT > 34200:
         A_mbc = geometry.minimalEnclosingCircle().area()
         
         return A_mic / A_mbc
-else:
-    def compactness_skew(geometry: QgsGeometry, parent) -> QgsGeometry:
-        # Dummy signature
-        pass
+
 
 
 @qgsfunction(group='Compactness', referenced_columns=[])
