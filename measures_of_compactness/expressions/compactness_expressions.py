@@ -35,7 +35,7 @@ FOUR_PI = 4 * pi # Caching, slight optimization
 if Qgis.QGIS_VERSION_INT > 34200:
     from qgis.core import QgsGeos
 
-    def maximum_inscribed_circle(geometry:QgsGeometry, parent) -> QgsGeometry:
+    def maximum_inscribed_circle(geometry:QgsGeometry) -> QgsGeometry:
         geos_geo = QgsGeos(geometry.get())
         epsilon = 0.00000001
         line_string = geos_geo.maximumInscribedCircle(epsilon)[0]
@@ -50,11 +50,27 @@ if Qgis.QGIS_VERSION_INT > 34200:
     @qgsfunction(group='Compactness', referenced_columns=[])
     def compactness_skew(geometry:QgsGeometry, parent):
         """
+
+        Skew compactness compares the area of the maximum inscribed circle (A_mic) to the area of the minimum bounding circle (A_mbc).
+
+        <p>Can be written as:</p>
+        <p>
+        Skew = A_mic / A_mbc
+        </p>
+
+        Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact.
+
         <h4>Syntax</h4>
         <p><b>compactness_skew</b>( <i>geometry</i> )</p>
         
         <h4>Arguments</h4>
-        <p><i>geometry</i>: a geometry</p>
+        <p><i>geometry</i>: a polygon geometry</p>
+
+        <h4>Example usage</h4>
+        <ul>
+        <li><b>compactness_skew</b>( $geometry )  &rarr; [0,1]</li>
+        <li><b>compactness_skew</b>( geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))') ) &rarr; 0,2</li>
+        </ul>
         """
         if geometry.type() != Qgis.GeometryType.Polygon:
             parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_skew`")
@@ -63,7 +79,7 @@ if Qgis.QGIS_VERSION_INT > 34200:
         # mic = maximum inscribed circle
         A_mic = maximum_inscribed_circle(geometry).area()
         # mbc = minimal bounding circle
-        A_mbc = geometry.minimalEnclosingCircle().area()
+        A_mbc = geometry.minimalEnclosingCircle()[0].area()
         
         return A_mic / A_mbc
 
@@ -185,7 +201,7 @@ def compactness_lw(geometry: QgsGeometry, parent):
 
     # We define width as the shortest side 
     width = min(bbox.height(), bbox.width())
-    length = min(bbox.height(), bbox.width())
+    length = max(bbox.height(), bbox.width())
     
     return width / length
 
