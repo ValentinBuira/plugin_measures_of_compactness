@@ -51,6 +51,7 @@ class PlgSettingsStructure:
     debug_mode: bool = False
     version: str = __version__
 
+
 class PlgOptionsManager:
     @staticmethod
     def get_plg_settings() -> PlgSettingsStructure:
@@ -79,9 +80,7 @@ class PlgOptionsManager:
                     value = EnvVarParser.get_env_var(env_variable, value)
                 li_settings_values.append(value)
             except TypeError:
-                li_settings_values.append(
-                    settings.value(key=i.name, defaultValue=i.default)
-                )
+                li_settings_values.append(settings.value(key=i.name, defaultValue=i.default))
 
         # instanciate new settings object
         options = PlgSettingsStructure(*li_settings_values)
@@ -99,9 +98,7 @@ class PlgOptionsManager:
         """
         if not hasattr(PlgSettingsStructure, key):
             log_hdlr.PlgLogger.log(
-                message="Bad settings key. Must be one of: {}".format(
-                    ",".join(PlgSettingsStructure._fields)
-                ),
+                message="Bad settings key. Must be one of: {}".format(",".join(PlgSettingsStructure._fields)),
                 log_level=1,
             )
             return None
@@ -112,11 +109,7 @@ class PlgOptionsManager:
         try:
             out_value = settings.value(key=key, defaultValue=default, type=exp_type)
         except Exception as err:
-            log_hdlr.PlgLogger.log(
-                message="Error occurred trying to get settings: {}.Trace: {}".format(
-                    key, err
-                )
-            )
+            log_hdlr.PlgLogger.log(message="Error occurred trying to get settings: {}.Trace: {}".format(key, err))
             out_value = None
 
         settings.endGroup()
@@ -136,9 +129,7 @@ class PlgOptionsManager:
         """
         if not hasattr(PlgSettingsStructure, key):
             log_hdlr.PlgLogger.log(
-                message="Bad settings key. Must be one of: {}".format(
-                    ",".join(PlgSettingsStructure._fields)
-                ),
+                message="Bad settings key. Must be one of: {}".format(",".join(PlgSettingsStructure._fields)),
                 log_level=2,
             )
             return False
@@ -150,11 +141,7 @@ class PlgOptionsManager:
             settings.setValue(key, value)
             out_value = True
         except Exception as err:
-            log_hdlr.PlgLogger.log(
-                message="Error occurred trying to set settings: {}.Trace: {}".format(
-                    key, err
-                )
-            )
+            log_hdlr.PlgLogger.log(message="Error occurred trying to set settings: {}.Trace: {}".format(key, err))
             out_value = False
 
         settings.endGroup()

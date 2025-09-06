@@ -10,5 +10,3 @@ from .compactness_expressions import compactness_lw
 
 if Qgis.QGIS_VERSION_INT > 34200:
     from .compactness_expressions import compactness_skew
-
-

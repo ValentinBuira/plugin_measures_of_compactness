@@ -30,10 +30,10 @@ from measures_of_compactness.expressions import (
     compactness_reock,
     compactness_box_reock,
     compactness_lw,
-    )
+)
 
 if Qgis.QGIS_VERSION_INT > 34200:
-   from measures_of_compactness.expressions import compactness_skew
+    from measures_of_compactness.expressions import compactness_skew
 
 from measures_of_compactness.processing import (
     MeasuresOfCompactnessProvider,
@@ -59,15 +59,8 @@ class MeasuresOfCompactnessPlugin:
 
         # translation
         # initialize the locale
-        self.locale: str = QgsSettings().value("locale/userLocale", QLocale().name())[
-            0:2
-        ]
-        locale_path: Path = (
-            DIR_PLUGIN_ROOT 
-            / "resources" 
-            / "i18n" 
-            / f"{__title__.lower()}_{self.locale}.qm"
-        )
+        self.locale: str = QgsSettings().value("locale/userLocale", QLocale().name())[0:2]
+        locale_path: Path = DIR_PLUGIN_ROOT / "resources" / "i18n" / f"{__title__.lower()}_{self.locale}.qm"
         self.log(message=f"Translation: {self.locale}, {locale_path}", log_level=4)
         if locale_path.exists():
             self.translator = QTranslator()
@@ -87,9 +80,7 @@ class MeasuresOfCompactnessPlugin:
             self.tr("Help"),
             self.iface.mainWindow(),
         )
-        self.action_help.triggered.connect(
-            partial(QDesktopServices.openUrl, QUrl(__uri_homepage__))
-        )
+        self.action_help.triggered.connect(partial(QDesktopServices.openUrl, QUrl(__uri_homepage__)))
 
         self.action_settings = QAction(
             QgsApplication.getThemeIcon("console/iconSettingsConsole.svg"),
@@ -97,9 +88,7 @@ class MeasuresOfCompactnessPlugin:
             self.iface.mainWindow(),
         )
         self.action_settings.triggered.connect(
-            lambda: self.iface.showOptionsDialog(
-                currentPage="mOptionsPage{}".format(__title__)
-            )
+            lambda: self.iface.showOptionsDialog(currentPage="mOptionsPage{}".format(__title__))
         )
 
         # -- Menu
@@ -107,7 +96,6 @@ class MeasuresOfCompactnessPlugin:
         self.iface.addPluginToMenu(__title__, self.action_help)
         # -- Processing
         self.initProcessing()
-        
 
         # -- Help menu
 
@@ -122,11 +110,10 @@ class MeasuresOfCompactnessPlugin:
             partial(QDesktopServices.openUrl, QUrl(__uri_homepage__))
         )
 
-        self.iface.pluginHelpMenu().addAction(
-            self.action_help_plugin_menu_documentation
-        )
+        self.iface.pluginHelpMenu().addAction(self.action_help_plugin_menu_documentation)
+
     def initProcessing(self):
-        """Initialize the processing provider."""    
+        """Initialize the processing provider."""
         self.provider = MeasuresOfCompactnessProvider()
         QgsApplication.processingRegistry().addProvider(self.provider)
 
@@ -138,7 +125,7 @@ class MeasuresOfCompactnessPlugin:
         QgsExpression.registerFunction(compactness_lw)
         if Qgis.QGIS_VERSION_INT > 34200:
             QgsExpression.registerFunction(compactness_skew)
-    
+
     def tr(self, message: str) -> str:
         """Get the translation for a string using Qt translation API.
 
@@ -162,21 +149,17 @@ class MeasuresOfCompactnessPlugin:
         QgsApplication.processingRegistry().removeProvider(self.provider)
 
         # -- Unregister expression
-        QgsExpression.unregisterFunction('compactness_pp')
-        QgsExpression.unregisterFunction('compactness_schwartz')
-        QgsExpression.unregisterFunction('compactness_reock')
-        QgsExpression.unregisterFunction('compactness_box_reock')
-        QgsExpression.unregisterFunction('compactness_lw')
+        QgsExpression.unregisterFunction("compactness_pp")
+        QgsExpression.unregisterFunction("compactness_schwartz")
+        QgsExpression.unregisterFunction("compactness_reock")
+        QgsExpression.unregisterFunction("compactness_box_reock")
+        QgsExpression.unregisterFunction("compactness_lw")
         if Qgis.QGIS_VERSION_INT > 34200:
-            QgsExpression.unregisterFunction('compactness_skew')
-
-        
+            QgsExpression.unregisterFunction("compactness_skew")
 
         # remove from QGIS help/extensions menu
         if self.action_help_plugin_menu_documentation:
-            self.iface.pluginHelpMenu().removeAction(
-                self.action_help_plugin_menu_documentation
-            )
+            self.iface.pluginHelpMenu().removeAction(self.action_help_plugin_menu_documentation)
 
         # remove actions
         del self.action_settings
