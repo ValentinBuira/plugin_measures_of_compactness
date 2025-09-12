@@ -15,7 +15,7 @@ tags=gerrymandering,democracy,compactness,geometry,districting,redistricting,fie
 # credits and contact
 author=Valentin Buira
 email=valentin.buira@gmail.com
-homepage=https://github.com/ValentinBuira/plugin_measures_of_compactness/
+homepage=https://valentinbuira.github.io/plugin_measures_of_compactness/
 repository=https://github.com/ValentinBuira/plugin_measures_of_compactness/
 tracker=https://github.com/ValentinBuira/plugin_measures_of_compactness/issues
 

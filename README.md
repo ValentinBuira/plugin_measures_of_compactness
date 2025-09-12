@@ -1,4 +1,4 @@
-# Qgis Measures of compactness expressions plugin
+# QGIS Measures of compactness expressions plugin
 
 
 This plugin adds some common ways to measure the degree of compactness of a geometry(ies) (Polsby–Popper, Reock, Skew, etc...). These functions are added as part functions expression that works in the context of the field calculator in QGIS
@@ -9,6 +9,7 @@ For an introduction on geometry and compactness, see the wonderful `Math for the
 
 And for a visual representation of these functions see https://fisherzachary.github.io/public/r-output.html
 
+Report an issue here : https://github.com/ValentinBuira/plugin_measures_of_compactness/issues
 
 ## How to use
 
