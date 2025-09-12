@@ -37,17 +37,28 @@ if Qgis.QGIS_VERSION_INT > 34200:
         epsilon = 0.00000001
         line_string = geos_geo.maximumInscribedCircle(epsilon)[0]
 
-        return QgsGeometry(QgsCircle.fromCenterPoint(line_string.pointN(0), line_string.pointN(-1)).toPolygon())
+        return QgsGeometry(
+            QgsCircle.fromCenterPoint(
+                line_string.pointN(0), line_string.pointN(-1)
+            ).toPolygon()
+        )
 
     @qgsfunction(group="Compactness", referenced_columns=[])
     def compactness_skew(geometry: QgsGeometry, parent):
         """
-        Skew compactness compares the area of the maximum inscribed circle (A_mic) to the area of the minimum bounding circle (A_mbc).
+        Calculate a skew compactness
+
+        <p> A skew compactness compares the area of the maximum inscribed circle (A_mic) to the area of the minimum bounding circle (A_mbc). </p>
 
         <p>Can be written as:</p>
         <p>
         Skew = A_mic / A_mbc
         </p>
+
+        <ul>
+            <li> Where <b>A_mic</b> is the area of the maximum inscribed circle of the geometry </li>
+            <li> Where <b>A_mbc</b> is the area of the minimum bounding circle of the geometry </li>
+        </ul>
 
         Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact.
 
@@ -59,12 +70,14 @@ if Qgis.QGIS_VERSION_INT > 34200:
 
         <h4>Example usage</h4>
         <ul>
-        <li><b>compactness_skew</b>( $geometry )  &rarr; [0,1]</li>
+        <li><b>compactness_skew</b>( $geometry )  &rarr; [0;1]</li>
         <li><b>compactness_skew</b>( geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))') ) &rarr; 0,2</li>
         </ul>
         """
         if geometry.type() != Qgis.GeometryType.Polygon:
-            parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_skew`")
+            parent.setEvalErrorString(
+                "Only polygon geometry are supported for function `compactness_skew`"
+            )
             return
 
         # mic = maximum inscribed circle
@@ -81,7 +94,7 @@ def compactness_pp(geometry: QgsGeometry, parent):
     Calculate a  <a href="https://en.wikipedia.org/wiki/Polsby%E2%80%93Popper_test">Polsby-Popper(PP) compactness</a> score
 
     <p>
-    The Polsby-Popper (polsby & Popper, 1991) is the ratio of the area of the district (A) to the area of a circle whose circumference is equal to the perimeter of the district (P).
+    The Polsby-Popper (polsby & Popper, 1991) is the ratio of the area(A) of the geometry to the area of a circle whose circumference is equal to the perimeter(P) of the geometry .
     </p>
 
     <p>Can be written as:</p>
@@ -94,7 +107,7 @@ def compactness_pp(geometry: QgsGeometry, parent):
       <li> Where <b>P</b> is the perimeter of the geometry </li>
     </ul>
 
-    a score of 0 indicating complete lack of compactness and a score of 1 indicating maximal compactness. Only a perfectly round district will reach a Polsby–Popper score of 1.
+    a score of 0 indicating complete lack of compactness and a score of 1 indicating maximal compactness. Only a perfectly round geometry will reach a Polsby–Popper score of 1.
 
     <h4>Syntax</h4>
     <p><b>compactness_pp</b>( <i>geometry</i> )</p>
@@ -104,12 +117,14 @@ def compactness_pp(geometry: QgsGeometry, parent):
 
     <h4>Example usage</h4>
     <ul>
-      <li><b>compactness_pp</b>( $geometry )  &rarr; [0,1]</li>
+      <li><b>compactness_pp</b>( $geometry )  &rarr; [0;1]</li>
       <li><b>compactness_pp</b>( geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))') ) &rarr; 0,698131&hellip;</li>
     </ul>
     """
     if geometry.type() != Qgis.GeometryType.Polygon:
-        parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_pp`")
+        parent.setEvalErrorString(
+            "Only polygon geometry are supported for function `compactness_pp`"
+        )
         return
 
     A = geometry.area()
@@ -121,14 +136,36 @@ def compactness_pp(geometry: QgsGeometry, parent):
 @qgsfunction(group="Compactness", referenced_columns=[])
 def compactness_schwartz(geometry: QgsGeometry, parent):
     """
+    Calculate a schwartzberg compactness
+
+    <p>Can be written as:</p>
+    <p>
+    S = 1 / (P / (2pi * sqrt(A / pi)))
+    </p>
+    <ul>
+      <li> Where <b>A</b> is the area of the geometry </li>
+      <li> Where <b>P</b> is the perimeter of the geometry </li>
+    </ul>
+
+
+    Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact.
+
     <h4>Syntax</h4>
     <p><b>compactness_schwartz</b>( <i>geometry</i> )</p>
 
     <h4>Arguments</h4>
     <p><i>geometry</i>: a polygon geometry</p>
+
+    <h4>Example usage</h4>
+    <ul>
+      <li><b>compactness_schwartz</b>( $geometry )  &rarr; [0;1]</li>
+      <li><b>compactness_schwartz</b>( geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))') ) &rarr; 0,8355&hellip;</li>
+    </ul>
     """
     if geometry.type() != Qgis.GeometryType.Polygon:
-        parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_schwartz`")
+        parent.setEvalErrorString(
+            "Only polygon geometry are supported for function `compactness_schwartz`"
+        )
         return
 
     A = geometry.area()
@@ -140,14 +177,37 @@ def compactness_schwartz(geometry: QgsGeometry, parent):
 @qgsfunction(group="Compactness", referenced_columns=[])
 def compactness_reock(geometry: QgsGeometry, parent):
     """
+    Calculate a reock compactness
+
+    <p> A reock compactness is the ratio between the area (A) of the geometry to the area of the minimum bounding circle (A_mbc)</p>
+
+    <p>Can be written as:</p>
+    <p>
+    reock = A / A_mbc
+    </p>
+    <ul>
+      <li> Where <b>A</b> is the area of the geometry </li>
+      <li> Where <b>A_mbc</b> is the area of the minimum bounding circle of the geometry </li>
+    </ul>
+
+    Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact.
+
     <h4>Syntax</h4>
     <p><b>compactness_reock</b>( <i>geometry</i> )</p>
 
     <h4>Arguments</h4>
     <p><i>geometry</i>: a polygon geometry</p>
+
+    <h4>Example usage</h4>
+    <ul>
+      <li><b>compactness_reock</b>( $geometry )  &rarr; [0;1]</li>
+      <li><b>compactness_reock</b>( geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))') ) &rarr; 0,51189&hellip;</li>
+    </ul>
     """
     if geometry.type() != Qgis.GeometryType.Polygon:
-        parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_reock`")
+        parent.setEvalErrorString(
+            "Only polygon geometry are supported for function `compactness_reock`"
+        )
         return
 
     A = geometry.area()
@@ -159,14 +219,38 @@ def compactness_reock(geometry: QgsGeometry, parent):
 @qgsfunction(group="Compactness", referenced_columns=[])
 def compactness_box_reock(geometry: QgsGeometry, parent):
     """
+    Calculate a box reock compactness
+
+    <p> A box reock compactness is the ratio between the area (A) of the geometry to the area of the minimum bounding box (A_bbox)</p>
+
+    <p>Can be written as:</p>
+    <p>
+    box_reock = A / A_bbox
+    </p>
+    <ul>
+      <li> Where <b>A</b> is the area of the geometry </li>
+      <li> Where <b>A_bbox</b> is the area of the minimum bounding rectangle of the geometry </li>
+    </ul>
+
+    Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact.
+
     <h4>Syntax</h4>
     <p><b>compactness_box_reock</b>( <i>geometry</i> )</p>
 
     <h4>Arguments</h4>
     <p><i>geometry</i>: a polygon geometry</p>
+
+    <h4>Example usage</h4>
+    <ul>
+      <li><b>compactness_box_reock</b>( $geometry )  &rarr; [0;1]</li>
+      <li><b>compactness_box_reock</b>( geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))') ) &rarr; 1</li>
+      <li><b>compactness_box_reock</b>( geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 0))') ) &rarr; 0.5</li>
+    </ul>
     """
     if geometry.type() != Qgis.GeometryType.Polygon:
-        parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_box_reock`")
+        parent.setEvalErrorString(
+            "Only polygon geometry are supported for function `compactness_box_reock`"
+        )
         return
 
     A = geometry.area()
@@ -178,14 +262,36 @@ def compactness_box_reock(geometry: QgsGeometry, parent):
 @qgsfunction(group="Compactness", referenced_columns=[])
 def compactness_lw(geometry: QgsGeometry, parent):
     """
+    Calculate a Length-Width Compactness
+
+    <p> Length-Width compactness compares the width and the length of a geometry using its bouding box</p> 
+    <p>Can be written as:</p>
+    <p>
+    lw =  W_bbox / L_bbox
+    </p>
+    <ul>
+      <li> Where <b>W_bbox</b> is the shorter side of the bounding box of the geometry </li>
+      <li> Where <b>L_bbox</b> the longer side of the bounding box of the geometry </li>
+    </ul>
+
+    Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact.
+
     <h4>Syntax</h4>
     <p><b>compactness_lw</b>( <i>geometry</i> )</p>
 
     <h4>Arguments</h4>
     <p><i>geometry</i>: a polygon geometry</p>
+
+    <h4>Example usage</h4>
+    <ul>
+      <li><b>compactness_lw</b>( $geometry )  &rarr; [0;1]</li>
+      <li><b>compactness_lw</b>( geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))') ) &rarr; 0.5</li>
+    </ul>
     """
     if geometry.type() != Qgis.GeometryType.Polygon:
-        parent.setEvalErrorString("Only polygon geometry are supported for function `compactness_lw`")
+        parent.setEvalErrorString(
+            "Only polygon geometry are supported for function `compactness_lw`"
+        )
         return
 
     bbox = geometry.boundingBox()
