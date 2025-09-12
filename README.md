@@ -1,133 +1,100 @@
-# Measures of Compactness - QGIS Plugin
-
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Imports: isort](https://img.shields.io/badge/%20imports-isort-%231674b1?style=flat&labelColor=ef8336)](https://pycqa.github.io/isort/)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
+# Qgis Measures of compactness expressions plugin
 
 
-[![flake8](https://img.shields.io/badge/linter-flake8-green)](https://flake8.pycqa.org/)
+This plugin adds some common ways to measure the degree of compactness of a geometry(ies) (Polsby–Popper, Reock, Skew, etc...). These functions are added as part functions expression that works in the context of the field calculator in QGIS
 
-## Generated options
+These functions are particularly useful to detect gerrymandering, evaluate the regularity of a parcel, lot, etc...
 
-### Plugin
+For an introduction on geometry and compactness, see the wonderful `Math for the people` course <a href="https://web.stevenson.edu/mbranson/m4tp/version1/gerrymandering-math-topic-compactness.html">https://web.stevenson.edu/mbranson/m4tp/version1/gerrymandering-math-topic-compactness.html</a>
 
-> Here is a list of the options you picked when creating the plugin with the cookiecutter template.
-
-| Cookiecutter option | Picked value |
-| :------------------ | :----------: |
-| Plugin name | Measures of Compactness |
-| Plugin name slugified | measures_of_compactness |
-| Plugin name class (used in code) | MeasuresOfCompactness |
-| Plugin category | None |
-| Plugin description short | This plugin is a revolution! |
-| Plugin description long | Extends QGIS with revolutionary features that every single GIS end-users was expected (or not)! |
-| Plugin tags | topic1,topic2 |
-| Plugin icon | default_icon.png |
-| Plugin with processing provider | True |
-| Author name | Valentin Buira |
-| Author organization | Valentin Buira |
-| Author email | valentin.buira@gmail.com |
-| Minimum QGIS version | 3.16 |
-| Maximum QGIS version | 4.99 |
-| Support Qt6 | True |
-| Git repository URL | https://gitlab.com/Valentin Buira/measures_of_compactness/ |
-| Git default branch | main |
-| License | GPLv3 |
-| Python linter | Flake8 |
-| CI/CD platform | GitHub |
-| Publish to <https://plugins.qgis.org> using CI/CD | True |
-| IDE | VSCode |
-
-### Tooling
-
-This project is configured with the following tools:
-
-- [Black](https://black.readthedocs.io/en/stable/) to format the code without any existential question
-- [iSort](https://pycqa.github.io/isort/) to sort the Python imports
-
-Code rules are enforced with [pre-commit](https://pre-commit.com/) hooks.  
-Static code analisis is based on: Flake8
-
-See also: [contribution guidelines](CONTRIBUTING.md).
-
-## CI/CD
-
-Plugin is linted, tested, packaged and published with GitHub.
-
-If you mean to deploy it to the [official QGIS plugins repository](https://plugins.qgis.org/), remember to set your OSGeo credentials (`OSGEO_USER_NAME` and `OSGEO_USER_PASSWORD`) as environment variables in your CI/CD tool.
+And for a visual representation of these functions see https://fisherzachary.github.io/public/r-output.html
 
 
-### Documentation
+## How to use
 
-The documentation is located in `docs` subfolder, written in Markdown using [myst-parser](https://myst-parser.readthedocs.io/), structured in two main parts, Usage and Contribution, generated using Sphinx (have a look to [the configuration file](./docs/conf.py)) and is automatically generated through the CI and published on Pages: <https://gitlab.com/Valentin Buira/measures_of_compactness/> (see [post generation steps](#2-build-the-documentation-locally) below).
+The expressions functions of plugin are all located in the field calculator window under the "Compactness" sub menu 
 
-----
 
-## Next steps post generation
+![Screenshot of where are the expressions function add in the field calcultor](<illustration mesure of compactness.png>)
 
-### 1. Set up development environment
 
-> Typical commands on Linux (Ubuntu).
+## Reference 
 
-1. If you didn't pick the `git init` option, initialize your local repository:
+This section give an overview of the functions in the plugin. For a more complete explanation how they work please refer to the "in-line" documentation direclty inside QGIS. 
 
-    ```sh
-    git init
-    ```
+#### compactness_pp :  Polsby-Popper compactness
+Calculate a Polsby-Popper(PP) compactness score 
 
-1. Follow the [embedded documentation to set up your development environment](./docs/development/environment.md) to create  virtual environment and install development dependencies.
-1. Add all files to git index to prepare initial commit:
+The Polsby-Popper (polsby & Popper, 1991) is the ratio of the area(A) of the geometry to the area of a circle whose circumference is equal to the perimeter(P) of the geometry.
 
-    ```sh
-    git add -A
-    ```
+Can be written as: 
 
-1. Run the git hooks to ensure that everything runs OK and to start developing on quality standards:
+    4 * pi * (A / P*P ) 
+* Where *A* is the area of the geometry 
+* Where *P* is the perimeter of the geometry 
 
-    ```sh
-    # run all pre-commit hooks on all files
-    pre-commit run -a
-    # don't be shy, run it again until it's all grren
-    ```
 
-### 2. Adjust URL and build the documentation locally
+Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact. 
 
-> [!NOTE]
-> Since it's very hard to determine which the final documentation URL will be, the templater does not set it up. You have to do it manually.
-> The final URL should be something like this: <https://{user_org}.github.io/{project_slug}>. You can find it in Pages settings of your repository: <https://gitlab.com/Valentin Buira/measures_of_compactness//settings/pages>.
+exemple usage : `compactness_pp( $geometry )` 
 
-1. Have a look to the [plugin's metadata.txt file](measures_of_compactness/metadata.txt): review it, complete it or fix it if needed (URLs, etc.)., especially the `homepage` URL which should be to your GitLab or GitHub Pages.
-1. Update the base URL of custom repository in [installation doc page](./docs/usage/installation.md).
-1. Change the plugin's icon stored in `measures_of_compactness/resources/images`
-1. Follow the [embedded documentation to build plugin documentation locally](./docs/development/documentation.md)
+#### compactness_skew :  Skew compactness
+Calculate a skew compactness 
 
-### 3. Prepare your remote repository
+A skew compactness compares the area of the maximum inscribed circle (A_mic) to the area of the minimum bounding circle (A_mbc). 
 
-1. If you did not yet, create a remote repository on your Git hosting platform (GitHub, GitLab, etc.)
-1. Create labels listed in [labeler.yml file](.github/labeler.yml) to make PR auto-labelling work.
-1. Switch the source of GitHub Pages to `GitHub Actions` in your repository settings <https://gitlab.com/Valentin Buira/measures_of_compactness//settings/pages>
-1. Add the remote repository to your local repository:
+Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact. 
 
-    ```sh
-    git remote add origin https://gitlab.com/Valentin Buira/measures_of_compactness/
-    ```
+exemple usage : `compactness_skew( $geometry )` 
 
-1. Commit changes:
 
-    ```sh
-    git commit -m "init(plugin): adding first files of Measures of Compactness" -m "generated with QGIS Plugin Templater (https://oslandia.gitlab.io/qgis/template-qgis-plugin)"
-    ```
+#### compactness_reock: Reock Compactness
 
-1. Push the initial commit to the remote repository:
+Calculate a reock compactness 
 
-    ```sh
-    git push -u origin main
-    ```
+A reock compactness is the ratio between the area (A) of the geometry to the area of the minimum bounding circle (A_mbc) 
 
-1. Create a new release following the [packaging/release guide](./docs//development/packaging.md) with the tag `0.1.0-beta1` to trigger the CI/CD pipeline and publish the plugin on the [official QGIS plugins repository](https://plugins.qgis.org/) (if you picked up the option).
+Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact. 
 
-----
+exemple usage : `compactness_reock( $geometry )` 
 
-## License
+#### compactness_box_reock: Box Reock Compactness
+Calculate a box reock compactness 
 
-Distributed under the terms of the [`GPLv3` license](LICENSE).
+A box reock compactness is the ratio
+between the area (A) of the geometry to the area of the minimum bounding box (A_bbox)
+
+Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact. 
+
+exemple usage : `compactness_box_reock( $geometry )` 
+
+
+#### compactness_schwartz: Schwartzberg Compactness
+Calculate a schwartzberg compactness 
+
+Can be written as: 
+
+    S = 1 / (P / (2pi * sqrt(A / pi)))
+* Where A is the area of the geometry 
+* Where P is the perimeter of the geometry 
+
+Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact. 
+
+exemple usage : `compactness_schwartz( $geometry )` 
+
+#### compactness_lw: Length-Width Compactness 
+
+Calculate a Length-Width Compactness 
+
+Length-Width compactness compares the width and the length of a a geometry using its bouding box 
+
+Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact. 
+
+exemple usage : `compactness_lw( $geometry )` 
+
+## Thanks 
+
+This plugin was heavily influenced by the `redistmetrics` R package made by the [ALARM projects](https://alarm-redist.org/) see also https://cran.r-project.org/web/packages/redistmetrics/vignettes/compactness.html as a complementary documentation
+
+And to whoever wrote guide that make theses compactness measures easy to understand visually https://fisherzachary.github.io/public/r-output.html
+
