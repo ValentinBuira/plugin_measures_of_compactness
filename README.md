@@ -48,6 +48,7 @@ Scores range from 0 to 1, where 0 is the least compact and 1 is the most compact
 
 exemple usage : `compactness_skew( $geometry )` 
 
+*Note: only available on **QGIS >=3.42*** 
 
 #### compactness_reock: Reock Compactness
 
